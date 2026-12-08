@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a27">
+  <meta name="description" content="Apresentação do projeto Orelink Tech: comunicação interna centralizada, triagem inteligente e rastreabilidade jurídica.">
+  <title>Orelink Tech | Apresentação do projeto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/presentation.js" defer></script>
+</head>
+<body>
+  <div class="presentation">
+    <header class="topbar">
+      <a class="brand" href="#slide-1" aria-label="Orelink Tech, início da apresentação">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>orelink<span class="brand-accent">tech</span></span>
+      </a>
+      <div class="topbar-context"><span class="status-dot"></span> PROJETO TCC <span class="context-divider">/</span> ADS · SENAI</div>
+      <button class="icon-button fullscreen-button" type="button" aria-label="Ativar tela cheia" title="Tela cheia (F)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4"/></svg>
+      </button>
+    </header>
+
+    <main id="slide-stage" class="slide-stage" aria-live="polite">
+      <section class="slide slide-cover is-active" id="slide-1" aria-label="Slide 1: apresentação do projeto" data-title="Orelink Tech">
+        <div class="cover-meta">
+          <span class="eyebrow"><span class="status-dot"></span> PRÉVIA DO TCC · GESTÃO DE MENSAGENS</span>
+          <span class="mono muted">ADS · SENAI · 2026—2027</span>
+        </div>
+        <div class="cover-content">
+          <div class="signal-line"><span></span><span></span></div>
+          <p class="cover-kicker mono">COMUNICAÇÃO INTERNA, SEM RUÍDO</p>
+          <h1>Orelink<span>Tech</span></h1>
+          <p class="cover-description">Centralização omnichannel, triagem inteligente e rastreabilidade jurídica para a comunicação interna em empresas terceirizadas.</p>
+        </div>
+        <div class="cover-footer">
+          <div>
+            <p class="team-label">INTEGRANTES</p>
+            <p class="team-names">Mayara Silva Maia Nunes, Kaylanne, Rafaela da Conceição dos Santos, Leonardo Luis Modesto dos Santos e Felipe</p>
+            <p class="muted">Análise e Desenvolvimento de Sistemas · SENAI</p>
+          </div>
+          <span class="cover-tag mono">[ CENÁRIO PRÁTICO &amp; PROTÓTIPO ]</span>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-2" aria-label="Slide 2: público-alvo e problema central" data-title="Público-alvo e problema">
+        <div class="slide-heading">
+          <p class="eyebrow mono">01 // CONTEXTO &amp; DIAGNÓSTICO</p>
+          <h2>Público-alvo e problema central</h2>
+        </div>
+        <div class="audience-layout">
+          <article class="card audience-card">
+            <span class="icon-tile" aria-hidden="true">⌂</span>
+            <p class="card-label mono">PARA QUEM?</p>
+            <h3>Prestadoras de serviços PME</h3>
+            <p>Equipes distribuídas em campo, com média de <strong>400 colaboradores</strong>, sem um canal único entre RH, Departamento Pessoal, Financeiro e Supervisão.</p>
+            <p class="validation-note mono">VALIDAÇÃO: EMPRESAS DA KAYLANNE E MAYARA</p>
+          </article>
+          <div class="problem-list">
+            <article class="card problem-card">
+              <span class="problem-icon" aria-hidden="true">⌁</span>
+              <div><h3>Lacuna no mercado atual</h3><p>Ferramentas existentes focam em vendas, não na gestão interna.</p></div>
+            </article>
+            <article class="card problem-card">
+              <span class="problem-icon" aria-hidden="true">◌</span>
+              <div><h3>Impacto operacional</h3><p>Ruídos, mensagens duplicadas e erros na orientação aos supervisores.</p></div>
+            </article>
+            <article class="card problem-card">
+              <span class="problem-icon" aria-hidden="true">⚖</span>
+              <div><h3>Perda documental e passivo</h3><p>Extravio de atestados pode gerar descontos indevidos e risco trabalhista.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-3" aria-label="Slide 3: solução proposta" data-title="Solução proposta">
+        <div class="slide-heading heading-with-aside">
+          <div><p class="eyebrow mono">02 // ARQUITETURA DO FLUXO</p><h2>Solução proposta em 4 etapas</h2></div>
+          <div class="channel-flow mono" aria-label="WhatsApp, Instagram e e-mail conectados ao hub central"><span>◉ WhatsApp</span><i></i><span>◎ Instagram</span><i></i><span>✉ E-mail</span><i></i><b>HUB CENTRAL</b></div>
+        </div>
+        <div class="steps-grid">
+          <article class="card step-card"><span class="step-number mono">NODE 01</span><span class="step-line"></span><h3>Identificação CPF</h3><p>Acesso pelo WhatsApp ou e-mail sem precisar decorar números de protocolo.</p></article>
+          <article class="card step-card"><span class="step-number mono">NODE 02</span><span class="step-line"></span><h3>Fluxos + IA</h3><p>Respostas fixas de custo zero e inteligência artificial para tratar exceções.</p></article>
+          <article class="card step-card"><span class="step-number mono">NODE 03</span><span class="step-line"></span><h3>Matriz Eisenhower</h3><p>Urgências, como atestados, sobem automaticamente para o topo da fila.</p></article>
+          <article class="card step-card"><span class="step-number mono">NODE 04</span><span class="step-line"></span><h3>Protocolo &amp; SLA</h3><p>Histórico imutável com prazos e alertas antes do vencimento.</p></article>
+        </div>
+        <p class="slide-footnote mono">ENTRADA MULTICANAL <span>→</span> TRIAGEM <span>→</span> PRIORIZAÇÃO <span>→</span> RESOLUÇÃO RASTREÁVEL</p>
+      </section>
+
+      <section class="slide" id="slide-4" aria-label="Slide 4: compliance e LGPD" data-title="Segurança e LGPD">
+        <div class="slide-heading"><p class="eyebrow mono">03 // COMPLIANCE &amp; LGPD</p><h2>Segurança jurídica na prática</h2></div>
+        <div class="compliance-grid">
+          <article class="card compliance-card"><span class="icon-tile" aria-hidden="true">✚</span><p class="card-label mono">DADOS SENSÍVEIS</p><h3>Atestados médicos</h3><p>Acesso restrito a RH/DP, com protocolo formal e dados protegidos.</p><span class="access-badge">● ACESSO RESTRITO</span></article>
+          <article class="card compliance-card"><span class="icon-tile blue" aria-hidden="true">✓</span><p class="card-label mono">CIÊNCIA REGISTRADA</p><h3>Treinamentos</h3><p>Registro auditável de leitura e ciência, com data e hora.</p><span class="access-badge blue-text">● TRILHA DE AUDITORIA</span></article>
+          <article class="card compliance-card"><span class="icon-tile" aria-hidden="true">▤</span><p class="card-label mono">HISTÓRICO IMUTÁVEL</p><h3>Demandas financeiras</h3><p>Rastreabilidade de holerites, vales e horas extras.</p><span class="access-badge">● REGISTRO COM PROTOCOLO</span></article>
+        </div>
+        <div class="compliance-note"><span class="lock-icon" aria-hidden="true">▣</span><p><strong>Privacidade por setor.</strong> Cada demanda é direcionada somente às equipes autorizadas.</p><span class="mono">LGPD BY DESIGN</span></div>
+      </section>
+
+      <section class="slide prototype-slide" id="slide-5" aria-label="Slide 5: protótipo interativo Orelink Tech" data-title="Protótipo interativo">
+        <div class="slide-heading prototype-heading">
+          <div><p class="eyebrow mono">04 // PROTÓTIPO OMNICHANNEL · DO ORELHÃO AO DIGITAL</p><h2>Uma central para conectar todas as conversas</h2></div>
+          <span class="prototype-lock mono">▣ LGPD: ACESSO RESTRITO RH/DP</span>
+        </div>
+        <div class="prototype-frame">
+          <iframe src="prototype/index.html" title="Protótipo interativo da central de atendimento omnichannel Orelink Tech"></iframe>
+        </div>
+        <p class="prototype-hint mono">UMA IDEIA DE CONEXÃO QUE EVOLUIU DO ORELHÃO PARA O OMNICHANNEL</p>
+      </section>
+
+      <section class="slide" id="slide-6" aria-label="Slide 6: transformação do fluxo" data-title="Transformação do fluxo">
+        <div class="slide-heading">        <p class="eyebrow mono">05 // CENÁRIO PRÁTICO · ATESTADO MÉDICO</p><h2>Transformação do fluxo na prática</h2></div>
+        <div class="before-after">
+          <article class="flow-card before-card">
+            <p class="card-label mono">// CENÁRIO ATUAL (ANTES)</p>
+            <h3>Informalidade e risco de falta</h3>
+            <ul class="flow-list">
+              <li><strong>Envio perdido:</strong> foto enviada no WhatsApp pessoal do supervisor.</li>
+              <li><strong>Sem retorno:</strong> mensagem some entre conversas operacionais.</li>
+              <li><strong>Prejuízo:</strong> RH não recebe e o colaborador pode sofrer desconto indevido.</li>
+            </ul>
+          </article>
+          <article class="flow-card after-card">
+            <p class="card-label mono">// NA ORELINK TECH (DEPOIS)</p>
+            <h3>Protocolo imediato e fila SLA</h3>
+            <ol class="flow-list numbered">
+              <li><strong>Identificação:</strong> envio no canal único informando CPF.</li>
+              <li><strong>Recibo jurídico:</strong> protocolo automático com data e hora.</li>
+              <li><strong>Prioridade Q1:</strong> card restrito no RH/DP com timer de SLA.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-7" aria-label="Slide 7: fases de desenvolvimento" data-title="Roadmap de engenharia">
+        <div class="slide-heading"><p class="eyebrow mono">06 // ROADMAP DE ENGENHARIA</p><h2>Fases de desenvolvimento e validação</h2></div>
+        <div class="roadmap">
+          <div class="roadmap-head"><span>FASE</span><span>ESCOPO TÉCNICO</span><span>VALIDAÇÃO PREVISTA</span></div>
+          <article class="roadmap-row"><div><span class="phase-index mono">FASE 01</span><h3>Protótipo inicial<br>(vídeo pitch)</h3></div><p>Front-end com simulação de atestado, triagem, protocolo e SLA — sem back-end ou APIs reais.</p><p>Testes de usabilidade com colegas e gravação do vídeo pitch.</p></article>
+          <article class="roadmap-row"><div><span class="phase-index blue-text mono">FASE 02</span><h3>Sistema completo<br>(TCC 2027)</h3></div><p>Back-end, omnichannel real, APIs de IA, CPF, logs LGPD, SLA e créditos pré-pagos.</p><p>Teste piloto em empresa parceira real de referência.</p></article>
+        </div>
+        <p class="roadmap-note mono">ENTREGAR → TESTAR → VALIDAR → EVOLUIR</p>
+      </section>
+
+      <section class="slide" id="slide-8" aria-label="Slide 8: indicadores de sucesso" data-title="Indicadores de sucesso">
+        <div class="slide-heading"><p class="eyebrow mono">07 // MÉTRICAS &amp; IMPACTO</p><h2>Indicadores de sucesso <span class="muted">(KPIs)</span></h2></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><strong>&lt;10<span>m</span></strong><h3>Primeira resposta</h3><p>Reduzir das ~2 horas atuais para minutos.</p></article>
+          <article class="kpi-card"><strong class="blue-text">SLA</strong><h3>Cumprimento ativo</h3><p>Monitoramento contínuo com alertas prévios.</p></article>
+          <article class="kpi-card"><strong>100<span>%</span></strong><h3>Rastreabilidade</h3><p>Documentos com protocolo, data/hora e autor.</p></article>
+          <article class="kpi-card"><strong class="dark-metric">Alta</strong><h3>Acurácia de rota</h3><p>Queda expressiva em reenvios e erros.</p></article>
+        </div>
+        <p class="kpi-footnote mono">MEDIR PARA MELHORAR · CADA DEMANDA DEIXA UM REGISTRO AUDITÁVEL</p>
+      </section>
+
+      <section class="slide" id="slide-9" aria-label="Slide 9: modelo de negócio e viabilidade" data-title="Modelo de negócio">
+        <div class="slide-heading"><p class="eyebrow mono">08 // SUSTENTABILIDADE &amp; RESILIÊNCIA</p><h2>Modelo de negócio e viabilidade</h2></div>
+        <div class="business-grid">
+          <article class="card business-card"><span class="business-icon">⌑</span><h3>Híbrido sem tiers</h3><p>Taxa fixa acessível com todos os recursos liberados.</p></article>
+          <article class="card business-card"><span class="business-icon blue-text">ϟ</span><h3>Economia na origem</h3><p>Fluxos pré-gravados evitam gasto extra com IA.</p></article>
+          <article class="card business-card"><span class="business-icon">▰</span><h3>Créditos pré-pagos</h3><p>Recarga antecipada com avisos aos 50% e 80%.</p></article>
+          <article class="card business-card"><span class="business-icon">⬟</span><h3>Contingência &amp; LGPD</h3><p>Fila manual ativa sem saldo e acesso por setor.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-10" aria-label="Slide 10: análise de mercado" data-title="Análise de mercado">
+        <div class="slide-heading"><p class="eyebrow mono">09 // ANÁLISE DE MERCADO</p><h2>Práticas atuais e diferenciais competitivos</h2></div>
+        <div class="comparison-table" role="table" aria-label="Comparação de soluções de comunicação">
+          <div class="comparison-row comparison-head" role="row"><span role="columnheader">SOLUÇÃO</span><span role="columnheader">FOCO E CUSTO</span><span role="columnheader">LIMITAÇÃO FRENTE À PROPOSTA</span></div>
+          <div class="comparison-row" role="row"><strong role="cell">Zendesk / Octadesk</strong><span role="cell">R$ 135/usuário a R$ 1.000/mês</span><span role="cell">Custo elevado para PMEs e interface complexa.</span></div>
+          <div class="comparison-row" role="row"><strong role="cell">Plugflow</strong><span role="cell">Focado em vendas (tiers mensais)</span><span role="cell">Funil comercial e recursos limitados por plano.</span></div>
+          <div class="comparison-row" role="row"><strong role="cell">WhatsApp Business</strong><span role="cell">Atendimento em aplicativo único</span><span role="cell">Sem e-mail, Eisenhower, SLA ou trilha LGPD.</span></div>
+          <div class="comparison-row comparison-highlight" role="row"><strong role="cell">Orelink Tech</strong><span role="cell">Taxa fixa baixa + créditos pré-pagos</span><span role="cell">Omnichannel, Eisenhower, SLA e LGPD por setor.</span></div>
+        </div>
+        <p class="comparison-note mono">POSICIONAMENTO: COMUNICAÇÃO INTERNA PARA EQUIPES TERCEIRIZADAS</p>
+      </section>
+
+      <section class="slide slide-ending" id="slide-11" aria-label="Slide 11: encerramento" data-title="Obrigado">
+        <svg class="ending-payphone" viewBox="0 0 120 190" aria-hidden="true">
+          <path class="payphone-shell" d="M22 28C22 14 33 4 47 4h26c14 0 25 10 25 24v132c0 8-6 14-14 14H36c-8 0-14-6-14-14V28Z"/>
+          <path class="payphone-rim" d="M23 29C28 14 39 8 60 8s32 6 37 21"/>
+          <path class="payphone-screen" d="M39 45h42v58H39z"/>
+          <path class="payphone-handset" d="M47 61c2 13 12 23 25 26l7-8 8 5c2 1 2 3 1 5-3 6-9 9-15 7-18-6-32-20-38-38-2-6 1-12 7-15 2-1 4 0 5 2l5 8c1 2 1 4-1 5l-7 7Z"/>
+          <path class="payphone-stand" d="M48 176v10m24-10v10M41 186h38"/>
+        </svg>
+        <div class="ending-content">
+          <div class="signal-line"><span></span><span></span></div>
+          <p class="eyebrow mono">ORELINK TECH // FIM DA APRESENTAÇÃO</p>
+          <h2>Comunicação interna centralizada,<br>ágil e juridicamente segura.</h2>
+          <p class="ending-subtitle">Obrigado! Estamos disponíveis para dúvidas e demonstração do protótipo.</p>
+          <p class="ending-slogan">A comunicação do mundo evoluiu.<br>A da sua empresa também irá evoluir com <strong>Orelink</strong>.</p>
+          <span class="ending-tag mono">Orelink Tech · Análise e Desenvolvimento de Sistemas (SENAI)</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls" aria-label="Controles da apresentação">
+      <button class="control-button previous-button" type="button" aria-label="Slide anterior" title="Anterior (←)">← <span>ANTERIOR</span></button>
+      <nav class="slide-navigation" aria-label="Navegar entre slides"></nav>
+      <span class="slide-counter mono" aria-live="polite"><span class="current-slide">01</span><span class="counter-divider">/</span><span class="total-slides">11</span></span>
+      <button class="control-button next-button" type="button" aria-label="Próximo slide" title="Próximo (→)"><span>PRÓXIMO</span> →</button>
+    </footer>
+    <p class="keyboard-hint mono" aria-hidden="true">USE ← → PARA NAVEGAR · F PARA TELA CHEIA</p>
+  </div>
+</body>
+</html>

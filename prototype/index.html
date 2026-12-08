@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orelink tech - Central de Atendimento Omnichannel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons para ícones limpos e modernos -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        /* 60% Neutros suaves */
+                        canvas: '#F7F8FA',
+                        graphite: '#1E293B',
+                        slateMuted: '#64748B',
+                        /* 30% Estrutura calma */
+                        surface: '#EEF2F6',
+                        petrol: {
+                            50: '#F2F7F9',
+                            100: '#E1EDF1',
+                            200: '#C3DCE3',
+                            600: '#3B7A8C',
+                            700: '#2E6271',
+                        },
+                        /* 10% Acento inspirador e foco */
+                        sage: {
+                            50: '#F2F7F5',
+                            100: '#E0ECE8',
+                            200: '#C1D9D1',
+                            600: '#4E8D7C',
+                            700: '#3D7163',
+                        },
+                        lavender: {
+                            50: '#F5F3F8',
+                            100: '#E9E5F1',
+                            200: '#D3CCE3',
+                            600: '#7C6FA0',
+                            700: '#645884',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Customização sutil da barra de rolagem */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        /* Ocultar barra de rolagem horizontal nas pílulas mantendo o scroll funcional */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-graphite font-sans antialiased h-screen flex flex-col overflow-hidden selection:bg-petrol-100 selection:text-petrol-700">
+
+    <!-- Notificação Toast Flutuante (Substitui qualquer alert) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- BARRA SUPERIOR (HEADER) - 30% Estrutura Calma -->
+    <header class="bg-surface border-b border-slate-200/80 px-4 lg:px-6 h-14 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-6 lg:gap-10 overflow-x-auto no-scrollbar">
+            <!-- Logo Orelink tech -->
+            <a href="#" onclick="resetAllFilters(event)" class="flex items-center gap-2.5 shrink-0 group">
+                <div class="w-8 h-8 rounded-lg bg-petrol-600 flex items-center justify-center text-white shadow-2xs group-hover:bg-petrol-700 transition-colors">
+                    <i class="ph-fill ph-chats-circle text-xl"></i>
+                </div>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-lg font-bold tracking-tight text-petrol-600">Orelink</span>
+                    <span class="text-sm font-medium tracking-normal text-slateMuted">tech</span>
+                </div>
+            </a>
+
+            <!-- Menu de Navegação Principal -->
+            <nav class="flex items-center gap-1 sm:gap-2">
+                <button onclick="switchMainNav('atendimentos', this)" class="nav-item active flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold text-petrol-600 bg-white/80 shadow-2xs border border-petrol-200/60 transition-colors shrink-0">
+                    <i class="ph-fill ph-chat-teardrop-text text-base text-petrol-600"></i>
+                    <span>Atendimentos</span>
+                </button>
+                <button onclick="switchMainNav('crm', this)" class="nav-item flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-slateMuted hover:bg-white/60 hover:text-graphite transition-colors shrink-0">
+                    <i class="ph ph-chart-line-up text-base text-slateMuted"></i>
+                    <span>CRM</span>
+                </button>
+                <button onclick="switchMainNav('apps', this)" class="nav-item flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-slateMuted hover:bg-white/60 hover:text-graphite transition-colors shrink-0">
+                    <i class="ph ph-squares-four text-base text-slateMuted"></i>
+                    <span>Apps</span>
+                </button>
+                <button onclick="switchMainNav('relatorios', this)" class="nav-item flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-slateMuted hover:bg-white/60 hover:text-graphite transition-colors shrink-0">
+                    <i class="ph ph-chart-bar text-base text-slateMuted"></i>
+                    <span>Relatórios</span>
+                </button>
+                <button onclick="switchMainNav('ajustes', this)" class="nav-item flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-slateMuted hover:bg-white/60 hover:text-graphite transition-colors shrink-0">
+                    <i class="ph ph-gear text-base text-slateMuted"></i>
+                    <span>Ajustes</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Perfil do Atendente Logado (Direita) -->
+        <div class="hidden md:flex items-center gap-3 shrink-0">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sage-50 text-sage-700 border border-sage-200">
+                <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+                Online
+            </span>
+            <div class="w-8 h-8 rounded-full bg-white text-petrol-700 font-semibold text-xs flex items-center justify-center border border-slate-200" title="Atendente: Rafael Mendes">
+                RM
+            </div>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL (WORKSPACES) -->
+    <main id="workspace-atendimentos" class="flex-1 flex overflow-hidden bg-canvas relative">
+
+        <!-- PAINEL ESQUERDO: LISTA E FILTROS DE ATENDIMENTO - 30% Estrutura Calma (#EEF2F6) -->
+        <aside id="left-sidebar" class="w-full md:w-[380px] lg:w-[410px] border-r border-slate-200/80 flex flex-col bg-surface shrink-0 h-full z-10">
+
+            <!-- Banner Suave: Ative as notificações na web -->
+            <div id="notification-banner" class="bg-petrol-50 border-b border-petrol-100 px-4 py-2.5 flex items-center justify-between text-xs text-graphite shrink-0">
+                <div class="flex items-center gap-2 font-medium text-petrol-700 cursor-pointer hover:underline" onclick="enableWebNotifications()">
+                    <span class="w-4 h-4 rounded bg-petrol-600 text-white flex items-center justify-center text-[10px]">
+                        <i class="ph-bold ph-info"></i>
+                    </span>
+                    <span>Ative as notificações na web</span>
+                </div>
+                <button onclick="document.getElementById('notification-banner').remove()" class="text-slateMuted hover:text-graphite p-1 rounded" title="Fechar aviso">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+
+            <!-- Bloco de Filtros (Status + Divisórias de Categoria + Busca) -->
+            <div class="p-3.5 border-b border-slate-200/70 flex flex-col gap-3 shrink-0 bg-surface">
+
+                <!-- 1ª Linha: Abas de Status (Novos, Meus, Outros) -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="setStatusFilter('novos')" id="tab-status-novos"
+                        class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all bg-petrol-600 text-white shadow-2xs">
+                        <span>Novos</span>
+                        <span id="badge-status-novos" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-white/20 text-white">842</span>
+                    </button>
+
+                    <button onclick="setStatusFilter('meus')" id="tab-status-meus"
+                        class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all text-slateMuted hover:bg-white/60 hover:text-graphite">
+                        <span>Meus</span>
+                        <span id="badge-status-meus" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-slate-200 text-graphite hidden">0</span>
+                    </button>
+
+                    <button onclick="setStatusFilter('outros')" id="tab-status-outros"
+                        class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all text-slateMuted hover:bg-white/60 hover:text-graphite">
+                        <span>Outros</span>
+                        <span id="badge-status-outros" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-sage-600 text-white">11</span>
+                    </button>
+                </div>
+
+                <!-- 2ª Linha: Divisórias por Categoria / Classe da Pessoa -->
+                <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted flex items-center gap-1">
+                            <i class="ph ph-users-three text-petrol-600"></i>
+                            Categoria / Função do Contato
+                        </span>
+                        <span id="active-filter-summary" class="text-[11px] text-slateMuted">Mostrando todos</span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="category-pills-container">
+                        <!-- Renderizado dinamicamente via JS -->
+                    </div>
+                </div>
+
+                <!-- Busca Rápida & Filtro de Canal -->
+                <div class="flex items-center gap-2 pt-0.5">
+                    <div class="relative flex-1">
+                        <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slateMuted text-sm"></i>
+                        <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar por nome ou mensagem..."
+                            class="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200/90 rounded-lg text-xs text-graphite placeholder:text-slateMuted focus:outline-none focus:border-petrol-600 transition-colors">
+                    </div>
+
+                    <!-- Filtro discreto por canal (Todos, WhatsApp, Instagram, Email) -->
+                    <select id="channel-filter" onchange="handleChannelFilter(this.value)" title="Filtrar por canal"
+                        class="px-2.5 py-1.5 bg-white border border-slate-200/90 rounded-lg text-xs text-graphite font-medium focus:outline-none focus:border-petrol-600 cursor-pointer">
+                        <option value="all">Canais: Todos</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="email">E-mail</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Lista de Contatos / Atendimentos -->
+            <div id="contacts-list" class="flex-1 overflow-y-auto divide-y divide-slate-200/60 bg-surface/60">
+                <!-- Itens renderizados dinamicamente via JS -->
+            </div>
+
+            <!-- Rodapé discreto da barra lateral -->
+            <div class="px-4 py-2 border-t border-slate-200/70 bg-surface flex items-center justify-between text-[11px] text-slateMuted shrink-0">
+                <span>Orelink tech • Omnichannel</span>
+                <span>Ambiente focado</span>
+            </div>
+        </aside>
+
+        <!-- PAINEL DIREITO: ÁREA DA CONVERSA ATIVA - 60% Neutros Suaves (#F7F8FA) -->
+        <section id="right-chat-panel" class="hidden md:flex flex-1 flex-col bg-canvas h-full overflow-hidden">
+
+            <!-- Cabeçalho da Conversa -->
+            <div class="bg-surface/90 border-b border-slate-200/80 px-4 lg:px-6 h-16 flex items-center justify-between shrink-0 gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <!-- Botão Voltar (apenas Mobile) -->
+                    <button onclick="closeMobileChat()" class="md:hidden p-2 -ml-2 text-slateMuted hover:text-graphite rounded-lg">
+                        <i class="ph-bold ph-arrow-left text-lg"></i>
+                    </button>
+
+                    <!-- Avatar -->
+                    <div id="chat-header-avatar" class="w-10 h-10 rounded-full bg-petrol-100 text-petrol-700 font-semibold text-sm flex items-center justify-center shrink-0 border border-petrol-200/70">
+                        CS
+                    </div>
+
+                    <!-- Nome, Canal e Seletor Rápido de Categoria -->
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 id="chat-header-name" class="font-bold text-graphite text-sm sm:text-base truncate">Camila Souza</h2>
+                            <span id="chat-header-channel-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-sage-50 text-sage-700 border border-sage-200">
+                                <i class="ph-fill ph-whatsapp-logo"></i> WhatsApp
+                            </span>
+                        </div>
+
+                        <!-- Alterar Categoria/Função diretamente no cabeçalho -->
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <span class="text-[11px] text-slateMuted">Classificação:</span>
+                            <select id="chat-category-select" onchange="changeContactCategory(this.value)"
+                                class="text-[11px] font-semibold bg-white hover:bg-petrol-50 text-graphite rounded px-2 py-0.5 border border-slate-200 focus:outline-none focus:border-petrol-600 cursor-pointer transition-colors">
+                                <option value="Colaboradores">Colaboradores</option>
+                                <option value="Supervisores">Supervisores</option>
+                                <option value="Jovem Aprendiz">Jovem Aprendiz</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação Rápida (10% Acento inspirador e foco) -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="btn-assume" onclick="assumeTicket()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-lavender-600 hover:bg-lavender-700 text-white shadow-2xs transition-colors flex items-center gap-1.5">
+                        <i class="ph-bold ph-hand-waving"></i>
+                        <span class="hidden sm:inline">Assumir</span>
+                    </button>
+
+                    <button onclick="openTransferModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-petrol-50 text-graphite border border-slate-200 transition-colors flex items-center gap-1.5" title="Transferir setor ou categoria">
+                        <i class="ph ph-arrows-left-right text-petrol-600"></i>
+                        <span class="hidden lg:inline">Transferir</span>
+                    </button>
+
+                    <button onclick="finishTicket()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-sage-50 text-graphite hover:text-sage-700 border border-slate-200 hover:border-sage-200 transition-colors flex items-center gap-1.5" title="Encerrar atendimento">
+                        <i class="ph-bold ph-check text-sage-600"></i>
+                        <span class="hidden lg:inline">Encerrar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área de Mensagens (Scroll) - Fundo #F7F8FA com cards/balões #FFFFFF -->
+            <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+                <!-- Conteúdo injetado dinamicamente via JS -->
+            </div>
+
+            <!-- Caixa de Resposta (Rodapé do Chat) -->
+            <div class="bg-surface/80 border-t border-slate-200/80 p-3 sm:p-4 shrink-0">
+                <!-- Abas: Responder ao contato vs Nota interna -->
+                <div class="flex items-center gap-4 mb-2 px-1">
+                    <button id="mode-reply-btn" onclick="setComposerMode('reply')" class="text-xs font-semibold text-petrol-600 border-b-2 border-petrol-600 pb-1 transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-paper-plane-tilt"></i>
+                        Responder no canal
+                    </button>
+                    <button id="mode-note-btn" onclick="setComposerMode('note')" class="text-xs font-medium text-slateMuted hover:text-graphite pb-1 border-b-2 border-transparent transition-colors flex items-center gap-1.5">
+                        <i class="ph ph-note-pencil"></i>
+                        Nota interna (equipe)
+                    </button>
+                </div>
+
+                <!-- Caixa de digitação em #FFFFFF puro para destaque suave -->
+                <form onsubmit="sendMessage(event)" id="composer-form" class="flex items-end gap-2 bg-white border border-slate-200/90 rounded-xl p-2 focus-within:border-petrol-600 shadow-2xs transition-all">
+                    <button type="button" onclick="insertQuickTemplate()" title="Inserir resposta rápida" class="p-2 text-slateMuted hover:text-petrol-600 rounded-lg hover:bg-surface transition-colors shrink-0">
+                        <i class="ph ph-lightning text-lg"></i>
+                    </button>
+
+                    <textarea id="message-input" rows="1" placeholder="Digite sua mensagem para o contato..."
+                        onkeydown="handleTextareaKey(event)"
+                        class="flex-1 bg-transparent text-sm text-graphite placeholder:text-slateMuted focus:outline-none resize-none py-1.5 max-h-28"></textarea>
+
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5 shrink-0">
+                        <span>Enviar</span>
+                        <i class="ph-fill ph-paper-plane-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- VISUALIZAÇÃO ALTERNATIVA PARA OS OUTROS MENUS DO TOPO (CRM, Apps, Relatórios, Ajustes) -->
+    <main id="workspace-placeholder" class="hidden flex-1 flex-col items-center justify-center bg-canvas p-6 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-petrol-50 text-petrol-600 flex items-center justify-center mb-4 border border-petrol-200/70">
+            <i id="placeholder-icon" class="ph-duotone ph-squares-four text-3xl"></i>
+        </div>
+        <h2 id="placeholder-title" class="text-xl font-bold text-graphite mb-1">Módulo em Demonstração</h2>
+        <p id="placeholder-desc" class="text-sm text-slateMuted max-w-md mb-5">Esta seção faz parte da suíte integrada Orelink tech. Volte para a aba Atendimentos para gerenciar as filas por categoria.</p>
+        <button onclick="switchMainNav('atendimentos', document.querySelector('.nav-item'))" class="px-4 py-2 rounded-full bg-petrol-600 hover:bg-petrol-700 text-white text-xs font-semibold shadow-2xs transition-colors">
+            Voltar para Atendimentos
+        </button>
+    </main>
+
+    <!-- MODAL DE TRANSFERÊNCIA / RECLASSIFICAÇÃO -->
+    <div id="transfer-modal" class="hidden fixed inset-0 bg-graphite/30 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden animate-fade-in">
+            <div class="px-5 py-4 bg-surface border-b border-slate-200/70 flex items-center justify-between">
+                <h3 class="font-bold text-graphite text-base">Transferir & Classificar Atendimento</h3>
+                <button onclick="closeTransferModal()" class="text-slateMuted hover:text-graphite p-1 rounded-lg">
+                    <i class="ph ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 bg-white">
+                <div>
+                    <label class="block text-xs font-semibold text-graphite mb-1.5">Mover para fila de status:</label>
+                    <select id="modal-status-select" class="w-full px-3 py-2 rounded-lg bg-canvas border border-slate-200 text-sm text-graphite focus:outline-none focus:border-petrol-600">
+                        <option value="novos">Novos (Aguardando)</option>
+                        <option value="meus">Meus Atendimentos</option>
+                        <option value="outros">Outros / Triagem</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-graphite mb-1.5">Categoria / Função do Contato:</label>
+                    <select id="modal-category-select" class="w-full px-3 py-2 rounded-lg bg-canvas border border-slate-200 text-sm text-graphite focus:outline-none focus:border-petrol-600">
+                        <option value="Colaboradores">Colaboradores</option>
+                        <option value="Supervisores">Supervisores</option>
+                        <option value="Jovem Aprendiz">Jovem Aprendiz</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+            </div>
+            <div class="px-5 py-3.5 bg-surface border-t border-slate-200/70 flex justify-end gap-2">
+                <button onclick="closeTransferModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slateMuted hover:bg-white transition-colors">Cancelar</button>
+                <button onclick="confirmTransfer()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-600 hover:bg-sage-700 text-white transition-colors">Confirmar Alteração</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DA APLICAÇÃO -->
+    <script>
+        // ==========================================
+        // 1. DADOS INICIAIS (MOCK REALISTA)
+        // ==========================================
+        const CATEGORIES = [
+            { id: 'Todas', label: 'Todas' },
+            { id: 'Colaboradores', label: 'Colaboradores' },
+            { id: 'Supervisores', label: 'Supervisores' },
+            { id: 'Jovem Aprendiz', label: 'Jovem Aprendiz' },
+            { id: 'Outros', label: 'Outros' }
+        ];
+
+        // Lista de atendimentos distribuídos entre Status (novos, meus, outros), Categorias e Canais
+        let tickets = [
+            {
+                id: 1,
+                initials: 'MR',
+                name: 'Mariana Ribeiro',
+                timeAgo: 'há 12 minutos',
+                startedAt: '09:25',
+                status: 'novos',
+                category: 'Colaboradores',
+                channel: 'whatsapp',
+                originBanner: {
+                    tag: 'PORTAL DO COLABORADOR • WHATSAPP',
+                    title: 'Solicitação de Ajuste de Ponto e Escala',
+                    subtitle: 'Unidade Matriz - Setor Operacional'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '09:25',
+                        text: 'Bom dia! Esqueci de registrar o retorno do almoço ontem no sistema de ponto. Como faço para enviar a justificativa assinada?',
+                        details: [
+                            { label: 'Matrícula', value: '40892' },
+                            { label: 'Cargo', value: 'Analista Administrativo' },
+                            { label: 'Unidade', value: 'São Paulo - Centro' },
+                            { label: 'Telefone', value: '+55 11 98412-3390' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                initials: 'CS',
+                name: 'Camila Souza',
+                timeAgo: 'há 23 minutos',
+                startedAt: '09:14',
+                status: 'novos',
+                category: 'Jovem Aprendiz',
+                channel: 'instagram',
+                originBanner: {
+                    tag: 'PROGRAMA JOVEM APRENDIZ • INSTAGRAM',
+                    title: 'Envio de Documentação e Declaração Escolar',
+                    subtitle: 'Turma 2026/1 - RH & Desenvolvimento'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '09:14',
+                        text: 'Olá! Preenchi o formulário do Programa Jovem Aprendiz e gostaria de confirmar se minha declaração de matrícula escolar já foi validada pelo RH.',
+                        details: [
+                            { label: 'Faixa etária', value: '18 a 21 anos' },
+                            { label: 'Turno escolar', value: 'Noturno (19h às 22h30)' },
+                            { label: 'Curso Técnico', value: 'Administração' },
+                            { label: 'Nome completo', value: 'Camila Souza' },
+                            { label: 'Telefone', value: '+55 51 99123-4567' },
+                            { label: 'Cidade', value: 'Porto Alegre' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 3,
+                initials: 'PF',
+                name: 'Patrícia Fernandes',
+                timeAgo: 'há 41 minutos',
+                startedAt: '08:56',
+                status: 'novos',
+                category: 'Supervisores',
+                channel: 'email',
+                originBanner: {
+                    tag: 'GESTÃO DE EQUIPES • E-MAIL CORPORATIVO',
+                    title: 'Aprovação de Banco de Horas e Cobertura de Turno',
+                    subtitle: 'Supervisão Regional Sul'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '08:56',
+                        text: 'Prezados, preciso liberar 2 colaboradores da minha equipe para treinamento obrigatório na quinta-feira. Poderiam validar o remanejamento de escala?',
+                        details: [
+                            { label: 'Cargo', value: 'Supervisora de Operações' },
+                            { label: 'Equipe', value: 'Turnos A e B (24 pessoas)' },
+                            { label: 'E-mail', value: 'patricia.fernandes@orelinktech.com.br' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 4,
+                initials: 'VL',
+                name: 'Vanessa Lima',
+                timeAgo: 'há 1 hora',
+                startedAt: '08:30',
+                status: 'novos',
+                category: 'Colaboradores',
+                channel: 'whatsapp',
+                originBanner: {
+                    tag: 'BENEFÍCIOS & RH • WHATSAPP',
+                    title: 'Dúvida sobre Vale-Transporte e Plano Odontológico',
+                    subtitle: 'Atendimento Interno'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '08:30',
+                        text: 'Oi, tudo bem? Mudei de endereço essa semana e preciso atualizar meu comprovante de residência para recalcular a recarga do vale-transporte.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                initials: 'JA',
+                name: 'Juliana Alves',
+                timeAgo: 'há 2 horas',
+                startedAt: '07:45',
+                status: 'novos',
+                category: 'Jovem Aprendiz',
+                channel: 'whatsapp',
+                originBanner: {
+                    tag: 'INTEGRAÇÃO APRENDIZES • WHATSAPP',
+                    title: 'Acesso ao Portal de Cursos Teóricos',
+                    subtitle: 'Módulo Inicial'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '07:45',
+                        text: 'Bom dia! Meu login na plataforma do curso teórico ainda está dando senha expirada. Conseguem resetar para mim antes da aula das 10h?'
+                    }
+                ]
+            },
+            {
+                id: 6,
+                initials: 'RT',
+                name: 'Renata Torres',
+                timeAgo: 'há 2 horas',
+                startedAt: '07:20',
+                status: 'novos',
+                category: 'Supervisores',
+                channel: 'whatsapp',
+                originBanner: {
+                    tag: 'LIDERANÇA • WHATSAPP PRIORITÁRIO',
+                    title: 'Solicitação de Desligamento / Feedback de Experiência',
+                    subtitle: 'Gestão de Pessoas'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '07:20',
+                        text: 'Olá equipe de RH, o contrato de experiência de 45 dias do Lucas vence amanhã. Já preenchi a avaliação positiva para efetivação.'
+                    }
+                ]
+            },
+            {
+                id: 7,
+                initials: 'BC',
+                name: 'Beatriz Campos',
+                timeAgo: 'há 3 horas',
+                startedAt: '06:50',
+                status: 'novos',
+                category: 'Outros',
+                channel: 'instagram',
+                originBanner: {
+                    tag: 'CONTATO EXTERNO • INSTAGRAM DIRECT',
+                    title: 'Parceria Institucional e Fornecedores',
+                    subtitle: 'Comercial / Externo'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '06:50',
+                        text: 'Olá! Represento uma instituição formadora de Jovens Aprendizes e gostaríamos de apresentar nosso convênio para a área de RH de vocês.'
+                    }
+                ]
+            },
+            // Itens na aba "Meus"
+            {
+                id: 8,
+                initials: 'LC',
+                name: 'Lucas Carvalho',
+                timeAgo: 'há 8 minutos',
+                startedAt: '09:30',
+                status: 'meus',
+                category: 'Jovem Aprendiz',
+                channel: 'whatsapp',
+                originBanner: {
+                    tag: 'PROGRAMA JOVEM APRENDIZ • WHATSAPP',
+                    title: 'Agendamento de Exame Admissional',
+                    subtitle: 'Em atendimento por Rafael Mendes'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '09:30',
+                        text: 'Recebi a guia do exame clínico! Posso ir amanhã às 8h na clínica do centro?'
+                    },
+                    {
+                        sender: 'agent',
+                        time: '09:32',
+                        text: 'Olá Lucas! Pode sim, o atendimento lá é por ordem de chegada das 07h30 às 11h. Não esqueça de levar seu RG original.'
+                    }
+                ]
+            },
+            {
+                id: 9,
+                initials: 'FS',
+                name: 'Fernando Santos',
+                timeAgo: 'há 35 minutos',
+                startedAt: '09:00',
+                status: 'meus',
+                category: 'Supervisores',
+                channel: 'email',
+                originBanner: {
+                    tag: 'SUPERVISÃO • E-MAIL',
+                    title: 'Requisição de Nova Vaga - Turno Tarde',
+                    subtitle: 'Em atendimento por Rafael Mendes'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '09:00',
+                        text: 'Abrimos uma posição para auxiliar de logística. Segue o perfil técnico esperado para divulgação interna.'
+                    }
+                ]
+            },
+            // Itens na aba "Outros"
+            {
+                id: 10,
+                initials: 'GA',
+                name: 'Gabriel Almeida',
+                timeAgo: 'há 4 horas',
+                startedAt: '05:40',
+                status: 'outros',
+                category: 'Outros',
+                channel: 'email',
+                originBanner: {
+                    tag: 'TRIAGEM GERAL • E-MAIL',
+                    title: 'Envio de Currículo Espontâneo',
+                    subtitle: 'Banco de Talentos'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '05:40',
+                        text: 'Bom dia, gostaria de deixar meu currículo à disposição para futuras oportunidades na Orelink tech.'
+                    }
+                ]
+            },
+            {
+                id: 11,
+                initials: 'DS',
+                name: 'Diego Santana',
+                timeAgo: 'há 5 horas',
+                startedAt: '04:55',
+                status: 'outros',
+                category: 'Colaboradores',
+                channel: 'whatsapp',
+                originBanner: {
+                    tag: 'AUTOMÁTICO • WHATSAPP',
+                    title: 'Confirmação de Recebimento de Holerite',
+                    subtitle: 'Fluxo Encerrado Automaticamente'
+                },
+                messages: [
+                    {
+                        sender: 'contact',
+                        time: '04:55',
+                        text: 'Consegui baixar o demonstrativo pelo aplicativo, muito obrigado!'
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. ESTADO DA INTERFACE
+        // ==========================================
+        let state = {
+            activeStatus: 'novos',      // 'novos' | 'meus' | 'outros'
+            activeCategory: 'Todas',    // 'Todas' | 'Colaboradores' | 'Supervisores' | 'Jovem Aprendiz' | 'Outros'
+            activeChannel: 'all',       // 'all' | 'whatsapp' | 'instagram' | 'email'
+            searchQuery: '',
+            selectedTicketId: 2,        // Camila Souza selecionada inicialmente
+            composerMode: 'reply'       // 'reply' | 'note'
+        };
+
+        // ==========================================
+        // 3. HELPERS VISUAIS (TONS PASTEL E CALMOS)
+        // ==========================================
+        function getChannelInfo(channel) {
+            switch (channel) {
+                case 'whatsapp':
+                    return {
+                        label: 'WhatsApp',
+                        icon: 'ph-fill ph-whatsapp-logo',
+                        iconColor: 'text-sage-600',
+                        badgeBg: 'bg-sage-50 text-sage-700 border-sage-200'
+                    };
+                case 'instagram':
+                    return {
+                        label: 'Instagram',
+                        icon: 'ph-fill ph-instagram-logo',
+                        iconColor: 'text-lavender-600',
+                        badgeBg: 'bg-lavender-50 text-lavender-700 border-lavender-200'
+                    };
+                case 'email':
+                    return {
+                        label: 'E-mail',
+                        icon: 'ph-fill ph-envelope-simple',
+                        iconColor: 'text-petrol-600',
+                        badgeBg: 'bg-petrol-50 text-petrol-700 border-petrol-200'
+                    };
+                default:
+                    return {
+                        label: 'Canal',
+                        icon: 'ph-fill ph-chat-circle',
+                        iconColor: 'text-slateMuted',
+                        badgeBg: 'bg-surface text-graphite border-slate-200'
+                    };
+            }
+        }
+
+        function getCategoryBadgeStyle(category) {
+            switch (category) {
+                case 'Colaboradores':
+                    return 'bg-petrol-50 text-petrol-700 border-petrol-200/80';
+                case 'Supervisores':
+                    return 'bg-lavender-50 text-lavender-700 border-lavender-200/80';
+                case 'Jovem Aprendiz':
+                    return 'bg-sage-50 text-sage-700 border-sage-200/80';
+                case 'Outros':
+                default:
+                    return 'bg-surface text-graphite border-slate-200';
+            }
+        }
+
+        // ==========================================
+        // 4. RENDERIZAÇÃO DOS FILTROS E LISTA
+        // ==========================================
+        function updateStatusCounts() {
+            const novosExtra = 835; // Soma aos 7 tickets iniciais de 'novos' = 842
+            const outrosExtra = 9;  // Soma aos 2 tickets iniciais de 'outros' = 11
+
+            const novosCount = tickets.filter(t => t.status === 'novos').length + novosExtra;
+            const meusCount = tickets.filter(t => t.status === 'meus').length;
+            const outrosCount = tickets.filter(t => t.status === 'outros').length + outrosExtra;
+
+            document.getElementById('badge-status-novos').textContent = novosCount;
+            document.getElementById('badge-status-outros').textContent = outrosCount;
+
+            const meusBadge = document.getElementById('badge-status-meus');
+            meusBadge.textContent = meusCount;
+            if (meusCount > 0) {
+                meusBadge.classList.remove('hidden');
+            } else {
+                meusBadge.classList.add('hidden');
+            }
+
+            // Estilização visual das pílulas de status (Azul-petróleo #3B7A8C e Verde-sálvia #4E8D7C)
+            ['novos', 'meus', 'outros'].forEach(st => {
+                const btn = document.getElementById(`tab-status-${st}`);
+                const badge = document.getElementById(`badge-status-${st}`);
+                if (state.activeStatus === st) {
+                    btn.className = 'status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all bg-petrol-600 text-white shadow-2xs';
+                    badge.className = 'px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-white/20 text-white';
+                } else {
+                    btn.className = 'status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all text-slateMuted hover:bg-white/60 hover:text-graphite';
+                    if (st === 'outros') {
+                        badge.className = 'px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-sage-600 text-white';
+                    } else {
+                        badge.className = `px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-white text-petrol-700 border border-slate-200/80 ${st === 'meus' && meusCount === 0 ? 'hidden' : ''}`;
+                    }
+                }
+            });
+        }
+
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills-container');
+            container.innerHTML = '';
+
+            const ticketsInStatus = tickets.filter(t => t.status === state.activeStatus);
+
+            CATEGORIES.forEach(cat => {
+                const count = cat.id === 'Todas'
+                    ? ticketsInStatus.length
+                    : ticketsInStatus.filter(t => t.category === cat.id).length;
+
+                const isActive = state.activeCategory === cat.id;
+
+                const btn = document.createElement('button');
+                btn.onclick = () => setCategoryFilter(cat.id);
+                /* 10% Acento inspirador: lavanda-acinzentada (#7C6FA0) para a pílula de categoria ativa */
+                btn.className = isActive
+                    ? 'px-3 py-1 rounded-full text-xs font-semibold bg-lavender-600 text-white shadow-2xs flex items-center gap-1.5 shrink-0 transition-all'
+                    : 'px-3 py-1 rounded-full text-xs font-medium bg-white/80 hover:bg-white text-slateMuted hover:text-graphite border border-slate-200/70 flex items-center gap-1.5 shrink-0 transition-all';
+
+                btn.innerHTML = `
+                    <span>${cat.label}</span>
+                    <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-surface text-slateMuted'}">${count}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function getFilteredTickets() {
+            return tickets.filter(ticket => {
+                const matchStatus = ticket.status === state.activeStatus;
+                const matchCategory = state.activeCategory === 'Todas' || ticket.category === state.activeCategory;
+                const matchChannel = state.activeChannel === 'all' || ticket.channel === state.activeChannel;
+                const q = state.searchQuery.trim().toLowerCase();
+                const matchSearch = !q ||
+                    ticket.name.toLowerCase().includes(q) ||
+                    ticket.category.toLowerCase().includes(q) ||
+                    ticket.messages.some(m => m.text.toLowerCase().includes(q));
+
+                return matchStatus && matchCategory && matchChannel && matchSearch;
+            });
+        }
+
+        function renderContactsList() {
+            const listEl = document.getElementById('contacts-list');
+            const filtered = getFilteredTickets();
+
+            const summaryEl = document.getElementById('active-filter-summary');
+            summaryEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'contato' : 'contatos'}`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="flex flex-col items-center justify-center text-center p-8 text-slateMuted h-64">
+                        <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-3 text-petrol-600 border border-slate-200/70">
+                            <i class="ph ph-funnel-x text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-graphite">Nenhum atendimento nesta divisão</p>
+                        <p class="text-xs mt-1 max-w-[230px]">Não há contatos na categoria "${state.activeCategory}" com os filtros atuais.</p>
+                        <button onclick="resetAllFilters()" class="mt-4 px-3 py-1.5 rounded-full text-xs font-semibold text-petrol-700 bg-petrol-50 hover:bg-petrol-100 border border-petrol-200/70 transition-colors">
+                            Limpar filtros
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(ticket => {
+                const isSelected = ticket.id === state.selectedTicketId;
+                const channelInfo = getChannelInfo(ticket.channel);
+                const catStyle = getCategoryBadgeStyle(ticket.category);
+
+                /* Conversa selecionada no momento com fundo suave e borda sutil em lavanda-acinzentada (#7C6FA0) */
+                const itemClasses = isSelected
+                    ? 'bg-white border-y border-lavender-200 shadow-2xs z-10'
+                    : 'hover:bg-white/60 bg-transparent';
+
+                return `
+                    <div onclick="selectTicket(${ticket.id})"
+                        class="px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer transition-colors relative ${itemClasses}">
+
+                        ${isSelected ? '<span class="absolute left-0 top-0 bottom-0 w-1 bg-lavender-600 rounded-r"></span>' : ''}
+
+                        <div class="flex items-center gap-3 min-w-0">
+                            <!-- Avatar circular com indicador pastel de canal -->
+                            <div class="relative shrink-0">
+                                <div class="w-11 h-11 rounded-full ${isSelected ? 'bg-lavender-100 text-lavender-700 border border-lavender-200' : 'bg-white text-petrol-700 border border-slate-200/70'} font-semibold text-sm flex items-center justify-center">
+                                    ${ticket.initials}
+                                </div>
+                                <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-white shadow-2xs flex items-center justify-center border border-slate-200/80" title="Canal: ${channelInfo.label}">
+                                    <i class="${channelInfo.icon} ${channelInfo.iconColor} text-[11px]"></i>
+                                </span>
+                            </div>
+
+                            <!-- Nome (#1E293B) e Tempo (#64748B) -->
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-bold text-graphite truncate">${ticket.name}</h3>
+                                <p class="text-xs text-slateMuted truncate mt-0.5">${ticket.timeAgo}</p>
+                            </div>
+                        </div>
+
+                        <!-- Etiqueta pastel da Categoria / Função à direita -->
+                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${catStyle}">
+                            ${ticket.category}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 5. RENDERIZAÇÃO DO PAINEL DE CONVERSA
+        // ==========================================
+        function renderChatPanel() {
+            const ticket = tickets.find(t => t.id === state.selectedTicketId);
+            if (!ticket) return;
+
+            const channelInfo = getChannelInfo(ticket.channel);
+
+            // Atualiza Cabeçalho
+            document.getElementById('chat-header-avatar').textContent = ticket.initials;
+            document.getElementById('chat-header-name').textContent = ticket.name;
+
+            const chBadge = document.getElementById('chat-header-channel-badge');
+            chBadge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium border ${channelInfo.badgeBg}`;
+            chBadge.innerHTML = `<i class="${channelInfo.icon}"></i> ${channelInfo.label}`;
+
+            document.getElementById('chat-category-select').value = ticket.category;
+
+            // Botão Assumir
+            const assumeBtn = document.getElementById('btn-assume');
+            if (ticket.status === 'meus') {
+                assumeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-lavender-50 text-lavender-700 border border-lavender-200 flex items-center gap-1.5 cursor-default';
+                assumeBtn.innerHTML = `<i class="ph-fill ph-user-check"></i><span class="hidden sm:inline">Em atendimento</span>`;
+            } else {
+                assumeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-lavender-600 hover:bg-lavender-700 text-white shadow-2xs transition-colors flex items-center gap-1.5';
+                assumeBtn.innerHTML = `<i class="ph-bold ph-hand-waving"></i><span class="hidden sm:inline">Assumir</span>`;
+            }
+
+            // Renderiza histórico de mensagens
+            const container = document.getElementById('chat-messages-container');
+            let html = `
+                <!-- Linha de status centralizada suave -->
+                <div class="flex items-center justify-center gap-2 text-xs text-slateMuted my-2">
+                    <i class="${channelInfo.icon} ${channelInfo.iconColor} text-sm"></i>
+                    <span>Atendimento iniciado às <strong class="font-medium text-graphite">${ticket.startedAt}</strong> no canal <strong class="font-medium text-graphite">${channelInfo.label}</strong></span>
+                </div>
+            `;
+
+            // Card de origem / contexto em #FFFFFF com detalhe sutil em azul-petróleo
+            if (ticket.originBanner) {
+                html += `
+                    <div class="max-w-xl bg-white border border-petrol-200/70 rounded-2xl p-4 shadow-2xs">
+                        <div class="text-[11px] font-bold tracking-wider uppercase text-petrol-600 mb-1.5">
+                            ${ticket.originBanner.tag}
+                        </div>
+                        <p class="text-sm font-semibold text-graphite leading-relaxed">
+                            ${ticket.originBanner.title}
+                        </p>
+                        <div class="text-xs font-medium text-slateMuted mt-1.5">
+                            ${ticket.originBanner.subtitle}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Balões de mensagens (#FFFFFF puro apenas nos balões em destaque sobre fundo #F7F8FA)
+            ticket.messages.forEach(msg => {
+                if (msg.sender === 'contact') {
+                    let detailsHtml = '';
+                    if (msg.details && msg.details.length > 0) {
+                        detailsHtml = `
+                            <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs sm:text-sm text-graphite">
+                                ${msg.details.map(d => `
+                                    <div><strong class="font-semibold text-graphite">${d.label}:</strong> <span class="text-slateMuted">${d.value}</span></div>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+
+                    html += `
+                        <div class="max-w-xl bg-white border border-slate-200/80 rounded-2xl rounded-tl-sm p-4 text-sm text-graphite shadow-2xs">
+                            <p class="leading-relaxed">${msg.text}</p>
+                            ${detailsHtml}
+                            <div class="text-[10px] text-slateMuted mt-2 text-right">${msg.time}</div>
+                        </div>
+                    `;
+                } else if (msg.sender === 'agent') {
+                    html += `
+                        <div class="flex justify-end">
+                            <div class="max-w-xl bg-petrol-600 text-white rounded-2xl rounded-tr-sm p-4 text-sm shadow-2xs">
+                                <p class="leading-relaxed">${msg.text}</p>
+                                <div class="text-[10px] text-petrol-100 mt-1.5 flex items-center justify-end gap-1">
+                                    <span>${msg.time}</span>
+                                    <i class="ph-bold ph-checks"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (msg.sender === 'note') {
+                    html += `
+                        <div class="flex justify-center">
+                            <div class="max-w-lg w-full bg-lavender-50 border border-lavender-200 text-graphite rounded-xl px-4 py-2.5 text-xs flex items-start gap-2.5">
+                                <i class="ph-fill ph-lock-key text-lavender-600 text-base shrink-0 mt-0.5"></i>
+                                <div class="flex-1">
+                                    <span class="font-bold block text-[11px] uppercase tracking-wide text-lavender-700">Nota Interna • Rafael Mendes (${msg.time})</span>
+                                    <p class="mt-0.5 text-graphite">${msg.text}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ==========================================
+        // 6. INTERAÇÕES E EVENTOS
+        // ==========================================
+        function setStatusFilter(status) {
+            state.activeStatus = status;
+            refreshAll();
+        }
+
+        function setCategoryFilter(category) {
+            state.activeCategory = category;
+            refreshAll();
+        }
+
+        function handleChannelFilter(channel) {
+            state.activeChannel = channel;
+            renderContactsList();
+        }
+
+        function handleSearch(value) {
+            state.searchQuery = value;
+            renderContactsList();
+        }
+
+        function resetAllFilters(e) {
+            if (e) e.preventDefault();
+            state.activeStatus = 'novos';
+            state.activeCategory = 'Todas';
+            state.activeChannel = 'all';
+            state.searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('channel-filter').value = 'all';
+            refreshAll();
+        }
+
+        function selectTicket(id) {
+            state.selectedTicketId = id;
+            renderContactsList();
+            renderChatPanel();
+
+            if (window.innerWidth < 768) {
+                document.getElementById('left-sidebar').classList.add('hidden');
+                const rightPanel = document.getElementById('right-chat-panel');
+                rightPanel.classList.remove('hidden');
+                rightPanel.classList.add('flex', 'w-full');
+            }
+        }
+
+        function closeMobileChat() {
+            document.getElementById('left-sidebar').classList.remove('hidden');
+            const rightPanel = document.getElementById('right-chat-panel');
+            rightPanel.classList.add('hidden');
+            rightPanel.classList.remove('flex', 'w-full');
+        }
+
+        function changeContactCategory(newCategory) {
+            const ticket = tickets.find(t => t.id === state.selectedTicketId);
+            if (!ticket) return;
+
+            ticket.category = newCategory;
+            refreshAll();
+            showToast(`Contato classificado como "${newCategory}"`);
+        }
+
+        function assumeTicket() {
+            const ticket = tickets.find(t => t.id === state.selectedTicketId);
+            if (!ticket || ticket.status === 'meus') return;
+
+            ticket.status = 'meus';
+            state.activeStatus = 'meus';
+            refreshAll();
+            showToast(`Você assumiu o atendimento de ${ticket.name}`);
+        }
+
+        function finishTicket() {
+            const ticket = tickets.find(t => t.id === state.selectedTicketId);
+            if (!ticket) return;
+
+            ticket.status = 'outros';
+            ticket.messages.push({
+                sender: 'note',
+                time: getCurrentTime(),
+                text: 'Atendimento encerrado e movido para Outros.'
+            });
+            refreshAll();
+            showToast(`Atendimento de ${ticket.name} encerrado.`);
+        }
+
+        // Composer (Envio de Mensagens e Notas Internas)
+        function setComposerMode(mode) {
+            state.composerMode = mode;
+            const replyBtn = document.getElementById('mode-reply-btn');
+            const noteBtn = document.getElementById('mode-note-btn');
+            const form = document.getElementById('composer-form');
+            const input = document.getElementById('message-input');
+
+            if (mode === 'reply') {
+                replyBtn.className = 'text-xs font-semibold text-petrol-600 border-b-2 border-petrol-600 pb-1 transition-colors flex items-center gap-1.5';
+                noteBtn.className = 'text-xs font-medium text-slateMuted hover:text-graphite pb-1 border-b-2 border-transparent transition-colors flex items-center gap-1.5';
+                form.className = 'flex items-end gap-2 bg-white border border-slate-200/90 rounded-xl p-2 focus-within:border-petrol-600 shadow-2xs transition-all';
+                input.placeholder = 'Digite sua mensagem para o contato...';
+            } else {
+                noteBtn.className = 'text-xs font-semibold text-lavender-700 border-b-2 border-lavender-600 pb-1 transition-colors flex items-center gap-1.5';
+                replyBtn.className = 'text-xs font-medium text-slateMuted hover:text-graphite pb-1 border-b-2 border-transparent transition-colors flex items-center gap-1.5';
+                form.className = 'flex items-end gap-2 bg-lavender-50/70 border border-lavender-200 rounded-xl p-2 focus-within:border-lavender-600 transition-all';
+                input.placeholder = 'Escreva uma anotação interna visível apenas para a equipe...';
+            }
+        }
+
+        function handleTextareaKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(e);
+            }
+        }
+
+        function sendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('message-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const ticket = tickets.find(t => t.id === state.selectedTicketId);
+            if (!ticket) return;
+
+            ticket.messages.push({
+                sender: state.composerMode === 'reply' ? 'agent' : 'note',
+                time: getCurrentTime(),
+                text: text
+            });
+
+            ticket.timeAgo = 'agora mesmo';
+            input.value = '';
+            renderContactsList();
+            renderChatPanel();
+        }
+
+        function insertQuickTemplate() {
+            const ticket = tickets.find(t => t.id === state.selectedTicketId);
+            const input = document.getElementById('message-input');
+            const firstName = ticket ? ticket.name.split(' ')[0] : 'Olá';
+
+            const templates = {
+                'Colaboradores': `Olá, ${firstName}! Já recebemos sua solicitação no RH da Orelink tech. Vou verificar seu cadastro agora mesmo e te retorno em instantes.`,
+                'Supervisores': `Olá, ${firstName}! Sua solicitação de supervisão foi priorizada. Vou validar a escala no sistema e confirmo por aqui.`,
+                'Jovem Aprendiz': `Oi, ${firstName}! Tudo certo com o seu contato do Programa Jovem Aprendiz. Já estou conferindo seus dados aqui no sistema!`,
+                'Outros': `Olá, ${firstName}! Agradecemos o contato com a equipe Orelink tech. Como podemos ajudar hoje?`
+            };
+
+            input.value = templates[ticket?.category] || templates['Outros'];
+            input.focus();
+        }
+
+        // Modal de Transferência
+        function openTransferModal() {
+            const ticket = tickets.find(t => t.id === state.selectedTicketId);
+            if (!ticket) return;
+            document.getElementById('modal-status-select').value = ticket.status;
+            document.getElementById('modal-category-select').value = ticket.category;
+            document.getElementById('transfer-modal').classList.remove('hidden');
+        }
+
+        function closeTransferModal() {
+            document.getElementById('transfer-modal').classList.add('hidden');
+        }
+
+        function confirmTransfer() {
+            const ticket = tickets.find(t => t.id === state.selectedTicketId);
+            if (!ticket) return;
+
+            const newStatus = document.getElementById('modal-status-select').value;
+            const newCategory = document.getElementById('modal-category-select').value;
+
+            ticket.status = newStatus;
+            ticket.category = newCategory;
+            state.activeStatus = newStatus;
+
+            closeTransferModal();
+            refreshAll();
+            showToast(`Atendimento movido para "${newStatus.toUpperCase()}" (${newCategory})`);
+        }
+
+        // Navegação Superior (Header)
+        function switchMainNav(section, btnEl) {
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.className = 'nav-item flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-slateMuted hover:bg-white/60 hover:text-graphite transition-colors shrink-0';
+                const icon = el.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('text-petrol-600');
+                    icon.classList.add('text-slateMuted');
+                }
+            });
+
+            if (btnEl) {
+                btnEl.className = 'nav-item active flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold text-petrol-600 bg-white/80 shadow-2xs border border-petrol-200/60 transition-colors shrink-0';
+                const icon = btnEl.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('text-slateMuted');
+                    icon.classList.add('text-petrol-600');
+                }
+            }
+
+            const mainAtendimentos = document.getElementById('workspace-atendimentos');
+            const placeholder = document.getElementById('workspace-placeholder');
+
+            if (section === 'atendimentos') {
+                mainAtendimentos.classList.remove('hidden');
+                mainAtendimentos.classList.add('flex');
+                placeholder.classList.add('hidden');
+                placeholder.classList.remove('flex');
+            } else {
+                mainAtendimentos.classList.add('hidden');
+                mainAtendimentos.classList.remove('flex');
+                placeholder.classList.remove('hidden');
+                placeholder.classList.add('flex');
+
+                const titles = {
+                    crm: ['CRM & Funil de Contatos', 'Gerencie o histórico unificado de Colaboradores, Supervisores e Jovens Aprendizes na Orelink tech.', 'ph-chart-line-up'],
+                    apps: ['Integrações & Canais Omnichannel', 'Conecte contas oficiais do WhatsApp Business API, Instagram Direct e E-mail.', 'ph-squares-four'],
+                    relatorios: ['Relatórios de Atendimento por Categoria', 'Acompanhe tempo médio de resposta (TMA) separado por Colaboradores, Supervisores e Jovem Aprendiz.', 'ph-chart-bar'],
+                    ajustes: ['Ajustes & Regras de Roteamento', 'Configure filas automáticas e etiquetas personalizadas de função na Orelink tech.', 'ph-gear']
+                };
+
+                const info = titles[section] || titles.crm;
+                document.getElementById('placeholder-title').textContent = info[0];
+                document.getElementById('placeholder-desc').textContent = info[1];
+                document.getElementById('placeholder-icon').className = `ph-duotone ${info[2]} text-3xl`;
+            }
+        }
+
+        function enableWebNotifications() {
+            document.getElementById('notification-banner').remove();
+            showToast('Notificações na web ativadas para novos chamados!');
+        }
+
+        // Utilitários
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-graphite text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function refreshAll() {
+            updateStatusCounts();
+            renderCategoryPills();
+            renderContactsList();
+            renderChatPanel();
+        }
+
+        // Inicialização ao carregar a página
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshAll();
+        });
+    </script>
+</body>
+</html>
